@@ -1,0 +1,56 @@
+{
+  "name": "au-gst-invoice-validator",
+  "version": "1.0.0",
+  "description": "Zero-dependency MIT CLI and ES module for Australian ATO Modulus-89 ABN validation, GST Act 1999 s 29-70 tax-invoice checks, mixed GST vs GST-free math, GSTR 2000/17 rounding tolerances, and Xero/MYOB/Cin7 API guardrails.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "bin": {
+    "au-gst-invoice-validator": "./bin/cli.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "types/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "australia",
+    "gst",
+    "abn",
+    "ato",
+    "mod89",
+    "tax-invoice",
+    "xero",
+    "myob",
+    "cin7",
+    "bas",
+    "accounting",
+    "erp",
+    "invoice-validation",
+    "cli"
+  ],
+  "author": "The AI Consultancy Australia <https://theaiconsultancy.com.au/>",
+  "license": "MIT",
+  "homepage": "https://theaiconsultancy.com.au/xero-myob-cin7-ai-invoice-gst-benchmark-australia/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jeremy665/au-gst-invoice-validator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jeremy665/au-gst-invoice-validator/issues"
+  }
+}

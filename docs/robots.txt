@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jeremy665.github.io/au-gst-invoice-validator/sitemap.xml

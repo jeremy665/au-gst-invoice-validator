@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>au-gst-invoice-validator: Australian ATO ABN Mod-89 &amp; Xero/MYOB/Cin7 GST Validator</title>
+<meta name="description" content="Zero-dependency MIT CLI and ES module for Australian ATO Modulus-89 ABN validation, GST Act 1999 s 29-70 tax-invoice checks, mixed GST math, and Xero/MYOB/Cin7 guardrails.">
+<link rel="canonical" href="https://jeremy665.github.io/au-gst-invoice-validator/">
+<style>
+  :root{--bg:#F7F5F0;--card:#FFF;--ink:#131615;--muted:#4B524F;--accent:#0F4C3A;--warn:#B44C1E;--line:#DDD7CA}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,sans-serif}
+  .wrap{max-width:940px;margin:0 auto;padding:40px 22px 68px}
+  .kicker{font:600 12px/1.2 ui-monospace,monospace;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;margin:0 0 10px}
+  h1{margin:0 0 14px;font-size:32px;line-height:1.15;letter-spacing:-0.02em}
+  .lead{margin:0 0 24px;color:var(--muted);font-size:17px;max-width:72ch}
+  .card{background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:22px 24px;margin-bottom:20px}
+  h2{margin:0 0 12px;font-size:20px}
+  pre{background:#181C1A;color:#F3F5F4;padding:14px 16px;border-radius:6px;overflow:auto;font:13.5px/1.5 ui-monospace,monospace}
+  a{color:var(--accent);font-weight:600}
+  ul{margin:0;padding-left:20px;display:grid;gap:8px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+  th{font:600 12px/1.3 ui-monospace,monospace;text-transform:uppercase;color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+  label{display:block;font:600 12px/1.3 ui-monospace,monospace;color:var(--muted);margin-bottom:4px}
+  input{width:100%;padding:9px 10px;border:1.5px solid var(--line);border-radius:4px;font:15px/1.3 system-ui,sans-serif}
+  .out{background:#F2EFE8;border-left:3px solid var(--accent);padding:12px 14px;border-radius:4px;font:14px/1.5 ui-monospace,monospace}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="kicker">MIT OPEN SOURCE · ZERO RUNTIME DEPENDENCIES · NODE.JS 18+</p>
+  <h1>au-gst-invoice-validator</h1>
+  <p class="lead">Zero-dependency CLI and ES module for deterministic Australian ATO Modulus-89 ABN checksums, GST Act 1999 s 29-70 tax-invoice thresholds, mixed GST vs GST-free math, GSTR 2000/17 rounding tolerances, and Xero, MYOB, and Cin7 API guardrails. Built to match the interactive browser benchmark at <a href="https://theaiconsultancy.com.au/xero-myob-cin7-ai-invoice-gst-benchmark-australia/">theaiconsultancy.com.au</a>.</p>
+
+  <section class="card">
+    <h2>Quick browser test: ATO Mod-89 ABN &amp; mixed GST check</h2>
+    <div class="grid">
+      <div><label for="abn">Supplier ABN</label><input id="abn" value="51 824 753 556"></div>
+      <div><label for="tax">Taxable Ex-GST (10%)</label><input id="tax" type="number" step="0.01" value="400"></div>
+      <div><label for="free">GST-Free / Exempt</label><input id="free" type="number" step="0.01" value="165"></div>
+      <div><label for="pdf">Stated PDF GST</label><input id="pdf" type="number" step="0.01" value="40"></div>
+    </div>
+    <div id="demo-out" class="out">Valid ATO Mod-89 ABN (51 824 753 556) | Expected GST: A$40.00 | Naive Total/11 Error: A$15.00</div>
+    <p style="margin:12px 0 0;font-size:14px;color:var(--muted)">For the full 16-gate Xero/MYOB/Cin7 interactive validator, 24-fixture JSON download, and 39-site Australian accounting ecosystem study, open <a href="https://theaiconsultancy.com.au/xero-myob-cin7-ai-invoice-gst-benchmark-australia/">the full interactive Australian Invoice &amp; GST Benchmark</a>.</p>
+  </section>
+
+  <section class="card">
+    <h2>Run immediately with npx</h2>
+    <pre>npx au-gst-invoice-validator --abn "51 824 753 556" --taxable 400 --gst-free 165 --stated-gst 40 --stack xero
+npx au-gst-invoice-validator --benchmark --json</pre>
+    <p>Add <code>--checklist --stack myob</code> to export the 16-gate Australian acceptance checklist CSV.</p>
+  </section>
+
+  <section class="card">
+    <h2>24-fixture Australian benchmark summary (13 December 2026)</h2>
+    <table>
+      <thead>
+        <tr><th>Pipeline Design</th><th>Pass Rate (24 AU Fixtures)</th><th>Silent GST / Duplicate Exposure</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Pipeline A: Naive <code>Total / 11</code> + 11-digit ABN regex</td><td>2 / 24 (8%)</td><td>A$3,351.17 GST error across 24 synthetic bills</td></tr>
+        <tr><td>Pipeline B: Standard Line OCR (no AU deterministic rules)</td><td>10 / 24 (42%)</td><td>A$6,545.00 formatting-drift duplicates + A$100.05 GST drift</td></tr>
+        <tr><td><strong>Pipeline C: <code>au-gst-invoice-validator</code> Deterministic Gate</strong></td><td><strong>24 / 24 (100%)</strong></td><td><strong>A$0.00 silent GST error (all edge cases routed cleanly)</strong></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Links and Mirrors</h2>
+    <ul>
+      <li>Full interactive validator &amp; Dec 2026 AU study: <a href="https://theaiconsultancy.com.au/xero-myob-cin7-ai-invoice-gst-benchmark-australia/">Xero, MYOB &amp; Cin7 AI Invoice GST Benchmark</a></li>
+      <li>Australian ERP &amp; accounting integration architecture: <a href="https://theaiconsultancy.com.au/xero-erp-ai-integration-australia/">Xero, MYOB, Cin7 &amp; ERP AI Integration Australia</a> | <a href="https://theaiconsultancy.com.au/ai-for-accounting-and-legal-australia/">AI for Australian Accounting &amp; Legal Firms</a></li>
+      <li>Publisher &amp; Australian AI Consultancy hub: <a href="https://theaiconsultancy.com.au/">theaiconsultancy.com.au</a> | <a href="https://theaiconsultancy.com.au/app-1-7-adm-compliance-checker-australia/">APP 1.7-1.9 ADM Disclosure Checker</a></li>
+      <li>npm package &amp; CDN mirrors: <a href="https://www.npmjs.com/package/au-gst-invoice-validator">npmjs.com/package/au-gst-invoice-validator</a> | <a href="https://www.jsdelivr.com/package/npm/au-gst-invoice-validator">jsDelivr</a> | <a href="https://unpkg.com/au-gst-invoice-validator/">unpkg</a> | <a href="https://security.snyk.io/package/npm/au-gst-invoice-validator">Snyk</a></li>
+      <li>GitHub repository &amp; companion benchmark dataset: <a href="https://github.com/jeremy665/au-gst-invoice-validator">github.com/jeremy665/au-gst-invoice-validator</a> | <a href="https://jeremy665.github.io/au-smb-ai-automation-benchmark-2026/">AU SMB AI Automation Benchmark 2026</a></li>
+    </ul>
+  </section>
+</main>
+<script>
+(function(){
+  var w=[10,1,3,5,7,9,11,13,15,17,19];
+  var el=function(id){return document.getElementById(id);};
+  function run(){
+    var d=el('abn').value.replace(/\D/g,'');
+    var abnMsg='Invalid length ('+d.length+' digits)';
+    if(d.length===11){
+      var n=d.split('').map(Number); n[0]-=1;
+      var r=n.reduce(function(s,v,i){return s+v*w[i];},0)%89;
+      var f=d.slice(0,2)+' '+d.slice(2,5)+' '+d.slice(5,8)+' '+d.slice(8,11);
+      abnMsg=r===0?('Valid ATO Mod-89 ABN ('+f+')'):('FAILED Mod-89 ABN ('+f+', rem '+r+')');
+    }
+    var tax=Math.max(0,Number(el('tax').value)||0);
+    var free=Math.max(0,Number(el('free').value)||0);
+    var pdf=Math.max(0,Number(el('pdf').value)||0);
+    var exp=Math.round(tax*10)/100;
+    var tot=tax+pdf+free;
+    var naive=Math.round((tot/11)*100)/100;
+    var err=Math.round(Math.abs(naive-exp)*100)/100;
+    var delta=Math.round(Math.abs(pdf-exp)*100)/100;
+    el('demo-out').textContent=abnMsg+' | Expected GST: A$'+exp.toFixed(2)+' | PDF Delta: A$'+delta.toFixed(2)+' | Naive Total/11 Error: A$'+err.toFixed(2);
+  }
+  ['abn','tax','free','pdf'].forEach(function(id){el(id).addEventListener('input',run);});
+  run();
+})();
+</script>
+</body>
+</html>
