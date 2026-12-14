@@ -1,0 +1,9 @@
+site_name: AU GST Invoice Validator
+site_url: https://au-gst-invoice-validator.readthedocs.io/
+site_description: Zero-dependency MIT CLI & ES module for Australian ATO Mod-89 ABN validation, GST Act 1999 s 29-70 tax invoice checks, mixed GST/GST-free math, GSTR 2000/17 rounding, and Xero/MYOB/Cin7 posting guardrails.
+repo_url: https://github.com/jeremy665/au-gst-invoice-validator
+docs_dir: rtd
+theme:
+  name: readthedocs
+nav:
+  - Overview: index.md
